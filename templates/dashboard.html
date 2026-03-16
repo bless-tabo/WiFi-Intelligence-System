@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wi-Fi Intelligence Dashboard</title>
+</head>
+<body>
+    <h1>Connected Devices</h1>
+    <table border="1">
+        <tr>
+            <th>IP</th>
+            <th>MAC</th>
+            <th>10 Most Recent Domains</th>
+        </tr>
+        {% for device in devices %}
+        <tr>
+            <td>{{ device.ip }}</td>
+            <td>{{ device.mac }}</td>
+            <td>
+                <ul>
+                    {% for domain in device.recent_domains %}
+                        <li>{{ domain }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
